@@ -1,14 +1,14 @@
 TrustpilotReviewCollector is a PHP class designed to fetch and parse reviews from Trustpilot.com for a specified business unit ID. It supports pagination and allows customization of the number of reviews to fetch, sorting, and ordering. The class uses Guzzle HTTP Client if available and falls back to cURL if Guzzle is not defined.
 
-The fetched reviews include details such as review ID, user, avatar, verified status, title, URL, content, rating, and time.
+The fetched reviews include details such as review ID, user, avatar, verified status,iso, title, URL, content, rating, and time.
 
 # Table of Contents:
-- [Installation](https://chat.openai.com/chat?model=gpt-4#installation)
-- [Usage](https://chat.openai.com/chat?model=gpt-4#usage)
-- [Methods](https://chat.openai.com/chat?model=gpt-4#methods)
-- [Example](https://chat.openai.com/chat?model=gpt-4#example)
-- [Contributing](https://chat.openai.com/chat?model=gpt-4#contributing)
-- [License](https://chat.openai.com/chat?model=gpt-4#license)
+- [Installation](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#installation)
+- [Usage](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#usage)
+- [Methods](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#methods)
+- [Example](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#example)
+- [Contributing](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#contributing)
+- [License](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#license)
 
 # Installation
 Clone the public repository from GitHub:
