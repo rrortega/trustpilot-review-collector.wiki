@@ -1,6 +1,10 @@
-TrustpilotReviewCollector is a PHP class designed to fetch and parse business profile and reviews from Trustpilot.com for a specified business unit ID. It supports pagination and allows customization of the number of reviews to fetch, sorting, and ordering. The class uses Symfony\DomCrawler and Symfony\HttpClient.
+**TrustpilotReviewCollector** is a PHP class designed to fetch and parse business profile and reviews from Trustpilot.com for a specified business unit ID. It supports pagination and allows customization of the number of reviews to fetch, sorting, and ordering. The class uses Symfony\DomCrawler and Symfony\HttpClient.
 
-The fetched reviews include details such as review ID, user, avatar, verified status,iso, title, URL, content, rating, time, answer, and answer_time.
+The fetched **profile** include details such as business, category, website, logo, rating, qualification, and total_reviews. 
+
+The fetched **reviews** include details such as review ID, user, avatar, verified status,iso, title, URL, content, rating, time, answer, and answer_time.
+
+
 
 # Table of Contents:
 - [Installation](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#installation)
