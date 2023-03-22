@@ -1,6 +1,6 @@
-TrustpilotReviewCollector is a PHP class designed to fetch and parse reviews from Trustpilot.com for a specified business unit ID. It supports pagination and allows customization of the number of reviews to fetch, sorting, and ordering. The class uses Guzzle HTTP Client if available and falls back to cURL if Guzzle is not defined.
+TrustpilotReviewCollector is a PHP class designed to fetch and parse business profile and reviews from Trustpilot.com for a specified business unit ID. It supports pagination and allows customization of the number of reviews to fetch, sorting, and ordering. The class uses Symfony\DomCrawler and Symfony\HttpClient.
 
-The fetched reviews include details such as review ID, user, avatar, verified status,iso, title, URL, content, rating, and time.
+The fetched reviews include details such as review ID, user, avatar, verified status,iso, title, URL, content, rating, time, answer, and answer_time.
 
 # Table of Contents:
 - [Installation](https://github.com/rrortega/trustpilot-review-collector/wiki/Trustpilot-Review-Collector#installation)
@@ -29,7 +29,7 @@ Create a new instance of the TrustpilotReviewCollector class:
 ```php 
 use RRO\Review\Collector\TrustpilotReviewCollector;
 ```
-- $collector = new TrustpilotReviewCollector($businessUnitId, $count, $orderBy, $order);
+- $trustpilot = new TrustpilotReviewCollector($businessUnitId, $count, $orderBy, $order);
 - $businessUnitId (string): ID of the Trustpilot account.
 - $count (int): The number of reviews to return. -1 returns all reviews. Default: -1.
 - $orderBy (string): The parameter by which to sort reviews. Default: 'time'. Accepts: 'time' or 'rating'.
@@ -39,8 +39,14 @@ use RRO\Review\Collector\TrustpilotReviewCollector;
 ## Get the reviews:
 
 ```php 
-$reviews = $collector->getReviews();
+$reviews = $trustpilot->getReviews();
 ```
+## Get profile data:
+
+```php 
+$profile = $trustpilot->profileData();
+```
+
 
 ## Methods:
 
@@ -53,6 +59,9 @@ _Retrieve the HTML content of the specified page._
 **getReviews()**
 _Collect all reviews from Trustpilot based on the parameters provided during instantiation._
 
+**profileData()**
+_Collect details from Trustpilot business profile based on the parameters provided during instantiation._
+
 ### Example
 ```php 
 use RRO\Review\Collector\TrustpilotReviewCollector;
@@ -62,10 +71,13 @@ $count = 10;
 $orderBy = 'rating';
 $order = 'desc';
 
-$collector = new TrustpilotReviewCollector($businessUnitId, $count, $orderBy, $order);
-$reviews = $collector->getReviews();
+$trustpilot = new TrustpilotReviewCollector($businessUnitId, $count, $orderBy, $order);
+$reviews = $trustpilot->getReviews();
 
 print_r($reviews);
+
+$profile=$trustpilot->profileData();
+print_r($profile);
 ```
 
 ## Contributing
